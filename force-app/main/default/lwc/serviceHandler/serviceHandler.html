@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Service Requests" icon-name="standard:service_request">
+        <div class="slds-m-around_medium">
+            <lightning-button label="Load High Priority Requests"
+                              onclick={loadHighPriorityRequests}
+                              variant="brand">
+            </lightning-button>
+
+            <template if:true={requests}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={requests}
+                    columns={columns}
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
